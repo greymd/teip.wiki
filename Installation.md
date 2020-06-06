@@ -12,7 +12,7 @@ $ tar zxvf teip*.tar.gz
 $ sudo install -m 755 bin/teip /usr/local/bin/teip
 ```
 
-### Build yourself
+### Build from source
 
 Since v1.1.0, pre-built binary is not prepared but `teip` works.
 `libpcre` must be prepared before compiling because `teip` v1.1.0 or later are depending on it.
@@ -23,7 +23,7 @@ $ sudo apt install libpcre3-dev pkg-config
 $ cargo install teip
 ```
 
-### Build without dependencies
+### Build from source without dependencies
 If the pre-built `libpcre` is not provided on your platform, build `libpcre` with C compiler.
 Please make sure the compiler and other development tools are prepared.
 
