@@ -20,7 +20,7 @@ Here is the example for Ubuntu.
 
 ```bash
 $ sudo apt install libpcre3-dev pkg-config
-$ cargo install teip
+$ cargo build --release
 ```
 
 ### Build from source without dependencies
@@ -31,6 +31,6 @@ Please make sure the compiler and other development tools are prepared.
 $ gcc --version ; autoreconf --version ; make --version ; tar --version
 ## => Confirm all the tools have been on installed
 
-$ cargo install teip
+$ cargo build --release
 ## => `teip` and `libpcre` will be built.
 ```
