@@ -33,7 +33,7 @@ zsh 5.4.2 (x86_64-ubuntu-linux-gnu)
 
 ~~~~~
 $ teip --version
-teip: 1.0.0
+teip: 1.2.0
 
 $ ldd $(which teip)
         not a dynamic executable
@@ -99,12 +99,12 @@ $ sed -r 's/([0-9]{1,3}\.){3}[0-9]{1,3}/@@@.@@@.@@@.@@@/g' < test_secure
 
 * (3) teip + awk(gsub)
 ```
-$ teip -r '([0-9]{1,3}\.){3}[0-9]{1,3}' -- awk '{gsub("([0-9]{1,3}\\.){3}[0-9]{1,3}","@@@.@@@.@@@.@@@",$0);print}' < test_secure
+$ teip -og '([0-9]{1,3}\.){3}[0-9]{1,3}' -- awk '{gsub("([0-9]{1,3}\\.){3}[0-9]{1,3}","@@@.@@@.@@@.@@@",$0);print}' < test_secure
 ```
 
 * (4) teip + sed(s//)
 ```
-$ teip -r '([0-9]{1,3}\.){3}[0-9]{1,3}' -- sed -r 's/([0-9]{1,3}\.){3}[0-9]{1,3}/@@@.@@@.@@@.@@@/g' < test_secure
+$ teip -og '([0-9]{1,3}\.){3}[0-9]{1,3}' -- sed -r 's/([0-9]{1,3}\.){3}[0-9]{1,3}/@@@.@@@.@@@.@@@/g' < test_secure
 ```
 
 But they may be unfair benchmarks for `teip`.
@@ -114,22 +114,22 @@ The target commands are just printing `@@@.@@@.@@@.@@@`.
 
 * (5) teip + sed(i text)
 ```
-$ teip -r '([0-9]{1,3}\.){3}[0-9]{1,3}' -- awk '{print "@@@.@@@.@@@.@@@"}' < test_secure
+$ teip -og '([0-9]{1,3}\.){3}[0-9]{1,3}' -- awk '{print "@@@.@@@.@@@.@@@"}' < test_secure
 ```
 
 * (6) teip + awk(only print)
 ```
-$ teip -r '([0-9]{1,3}\.){3}[0-9]{1,3}' -- sed -n 'i@@@.@@@.@@@.@@@' < test_secure
+$ teip -og '([0-9]{1,3}\.){3}[0-9]{1,3}' -- sed -n 'i@@@.@@@.@@@.@@@' < test_secure
 ```
 
 * Check that all the results are same before the benchmark
 ```
 $ awk '{gsub("([0-9]{1,3}\\.){3}[0-9]{1,3}","@@@.@@@.@@@.@@@",$0);print}' < test_secure > by_awk
 $ sed -r 's/([0-9]{1,3}\.){3}[0-9]{1,3}/@@@.@@@.@@@.@@@/g' < test_secure > by_sed
-$ teip -r '([0-9]{1,3}\.){3}[0-9]{1,3}' -- awk '{gsub("([0-9]{1,3}\\.){3}[0-9]{1,3}","@@@.@@@.@@@.@@@",$0);print}' < test_secure > by_teip_awk
-$ teip -r '([0-9]{1,3}\.){3}[0-9]{1,3}' -- sed -r 's/([0-9]{1,3}\.){3}[0-9]{1,3}/@@@.@@@.@@@.@@@/g' < test_secure > by_teip_sed
-$ teip -r '([0-9]{1,3}\.){3}[0-9]{1,3}' -- awk '{print "@@@.@@@.@@@.@@@"}' < test_secure > by_teip_awk2
-$ teip -r '([0-9]{1,3}\.){3}[0-9]{1,3}' -- sed -n 'i@@@.@@@.@@@.@@@' < test_secure > by_teip_sed2
+$ teip -og '([0-9]{1,3}\.){3}[0-9]{1,3}' -- awk '{gsub("([0-9]{1,3}\\.){3}[0-9]{1,3}","@@@.@@@.@@@.@@@",$0);print}' < test_secure > by_teip_awk
+$ teip -og '([0-9]{1,3}\.){3}[0-9]{1,3}' -- sed -r 's/([0-9]{1,3}\.){3}[0-9]{1,3}/@@@.@@@.@@@.@@@/g' < test_secure > by_teip_sed
+$ teip -og '([0-9]{1,3}\.){3}[0-9]{1,3}' -- awk '{print "@@@.@@@.@@@.@@@"}' < test_secure > by_teip_awk2
+$ teip -og '([0-9]{1,3}\.){3}[0-9]{1,3}' -- sed -n 'i@@@.@@@.@@@.@@@' < test_secure > by_teip_sed2
 $ md5sum by_*
 f6a06ada3478e650a01731325f262508  by_awk
 f6a06ada3478e650a01731325f262508  by_sed
@@ -144,17 +144,17 @@ f6a06ada3478e650a01731325f262508  by_teip_sed2
 ## Benchmark result
 
 <!--
-$ cat tmp | grep -e total -e '^#' | grep -v '^pv' | sed -E 's/.*([^0-9.][0-9.]+ total)/\1/' | sed 's/^#* //;s/ total//' | paste - - - - | awk -F'\t' '{OFS="\t"; m=($2+$3+$4)/3; printf("|%s|%2.3f", $0, m);printf("|%2.3f|\n", (104857674/2^20)/m);}' | tr '\t' '|'
+$ cat tmp | sed -n '/^Here are details./,$p' | grep -e total -e '^#' | grep -v '^pv' | sed -E 's/.*([^0-9.][0-9.]+ total)/\1/' | sed 's/^#* //;s/ total//' | paste - - - - | sed -E 's/^[# ]+//' | awk -F'\t' '{OFS="\t"; m=($2+$3+$4)/3; printf("|%s|%2.3f", $0, m);printf("|%2.3f|\n", (104857674/2^20)/m);}' | tr '\t' '|'
 -->
 
 | case                   | 1st(sec) | 2nd(sec) | 3rd(sec) | mean(sec) | MiB/sec |
 |------------------------|----------|----------|----------|-----------|---------|
-| awk(gsub)              | 8.244    | 8.132    | 8.289    | 8.222     | 12.163  |
-| sed(s//)               | 5.675    | 5.452    | 5.439    | 5.522     | 18.109  |
-| teip + awk(gsub)       | 4.336    | 4.552    | 4.177    | 4.355     | 22.962  |
-| teip + sed(s//)        | 3.349    | 3.497    | 3.273    | 3.373     | 29.647  |
-| teip + awk(only print) | 2.093    | 1.767    | 2.021    | 1.960     | 51.012  |
-| teip + sed(i text)     | 1.772    | 1.680    | 1.662    | 1.705     | 58.663  |
+| awk(gsub)              | 8.753    | 8.204    | 8.212    | 8.390     | 11.919  |
+| sed(s//)               | 5.430    | 5.436    | 5.312    | 5.393     | 18.544  |
+| teip + awk(gsub)       | 4.248    | 4.383    | 4.288    | 4.306     | 23.222  |
+| teip + sed(s//)        | 3.871    | 3.886    | 3.628    | 3.795     | 26.350  |
+| teip + awk(only print) | 2.099    | 2.303    | 1.916    | 2.106     | 47.483  |
+| teip + sed(i text)     | 1.798    | 1.831    | 1.878    | 1.836     | 54.476  |
 
 * The mean value rounded to the third decimal place.
 * MiB/s ... 104857674 / 2^20 / mean
@@ -166,21 +166,20 @@ Here are details.
 ```
 $ sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'
 $ time awk '{gsub("([0-9]{1,3}\\.){3}[0-9]{1,3}","@@@.@@@.@@@.@@@",$0);print}' test_secure | pv >/dev/null
- 103MiB 0:00:08 [12.5MiB/s] [                  <=>                                                                                    ]
-awk '{gsub("([0-9]{1,3}\\.){3}[0-9]{1,3}","@@@.@@@.@@@.@@@",$0);print}'   7.81s user 0.15s system 96% cpu 8.244 total
-pv > /dev/null  0.04s user 0.16s system 2% cpu 8.244 total
-
+ 103MiB 0:00:08 [11.8MiB/s] [                  <=>                                                                                  ]
+awk '{gsub("([0-9]{1,3}\\.){3}[0-9]{1,3}","@@@.@@@.@@@.@@@",$0);print}'   8.41s user 0.17s system 98% cpu 8.753 total
+pv > /dev/null  0.08s user 0.32s system 4% cpu 8.752 total
 $ sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'
 $ time awk '{gsub("([0-9]{1,3}\\.){3}[0-9]{1,3}","@@@.@@@.@@@.@@@",$0);print}' test_secure | pv >/dev/null
- 103MiB 0:00:08 [12.7MiB/s] [                  <=>                                                                                    ]
-awk '{gsub("([0-9]{1,3}\\.){3}[0-9]{1,3}","@@@.@@@.@@@.@@@",$0);print}'   7.91s user 0.19s system 99% cpu 8.132 total
-pv > /dev/null  0.09s user 0.25s system 4% cpu 8.132 total
-
+ 103MiB 0:00:08 [12.6MiB/s] [                  <=>                                                                                  ]
+awk '{gsub("([0-9]{1,3}\\.){3}[0-9]{1,3}","@@@.@@@.@@@.@@@",$0);print}'   7.96s user 0.19s system 99% cpu 8.204 total
+pv > /dev/null  0.05s user 0.30s system 4% cpu 8.203 total
 $ sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'
 $ time awk '{gsub("([0-9]{1,3}\\.){3}[0-9]{1,3}","@@@.@@@.@@@.@@@",$0);print}' test_secure | pv >/dev/null
- 103MiB 0:00:08 [12.5MiB/s] [                  <=>                                                                                    ]
-awk '{gsub("([0-9]{1,3}\\.){3}[0-9]{1,3}","@@@.@@@.@@@.@@@",$0);print}'   8.05s user 0.20s system 99% cpu 8.289 total
-pv > /dev/null  0.04s user 0.30s system 4% cpu 8.289 total
+ 103MiB 0:00:08 [12.6MiB/s] [                  <=>                                                                                  ]
+awk '{gsub("([0-9]{1,3}\\.){3}[0-9]{1,3}","@@@.@@@.@@@.@@@",$0);print}'   7.94s user 0.17s system 98% cpu 8.212 total
+pv > /dev/null  0.03s user 0.19s system 2% cpu 8.210 total
+
 ```
 
 
@@ -189,107 +188,97 @@ pv > /dev/null  0.04s user 0.30s system 4% cpu 8.289 total
 ```
 $ sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'
 $ time sed -r 's/([0-9]{1,3}\.){3}[0-9]{1,3}/@@@.@@@.@@@.@@@/g' < test_secure | pv > /dev/null
- 103MiB 0:00:05 [18.2MiB/s] [            <=>                                                                                          ]
-sed -r 's/([0-9]{1,3}\.){3}[0-9]{1,3}/@@@.@@@.@@@.@@@/g' < test_secure  5.35s user 0.23s system 98% cpu 5.675 total
-pv > /dev/null  0.00s user 0.31s system 5% cpu 5.674 total
-
+ 103MiB 0:00:05 [19.0MiB/s] [            <=>                                                                                        ]
+sed -r 's/([0-9]{1,3}\.){3}[0-9]{1,3}/@@@.@@@.@@@.@@@/g' < test_secure  5.21s user 0.19s system 99% cpu 5.430 total
+pv > /dev/null  0.06s user 0.35s system 7% cpu 5.428 total
 $ sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'
 $ time sed -r 's/([0-9]{1,3}\.){3}[0-9]{1,3}/@@@.@@@.@@@.@@@/g' < test_secure | pv > /dev/null
- 103MiB 0:00:05 [18.9MiB/s] [            <=>                                                                                          ]
-sed -r 's/([0-9]{1,3}\.){3}[0-9]{1,3}/@@@.@@@.@@@.@@@/g' < test_secure  5.27s user 0.16s system 99% cpu 5.452 total
-pv > /dev/null  0.06s user 0.39s system 8% cpu 5.450 total
-
+ 103MiB 0:00:05 [19.0MiB/s] [            <=>                                                                                        ]
+sed -r 's/([0-9]{1,3}\.){3}[0-9]{1,3}/@@@.@@@.@@@.@@@/g' < test_secure  5.26s user 0.16s system 99% cpu 5.436 total
+pv > /dev/null  0.08s user 0.35s system 7% cpu 5.436 total
 $ sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'
 $ time sed -r 's/([0-9]{1,3}\.){3}[0-9]{1,3}/@@@.@@@.@@@.@@@/g' < test_secure | pv > /dev/null
- 103MiB 0:00:05 [19.0MiB/s] [            <=>                                                                                          ]
-sed -r 's/([0-9]{1,3}\.){3}[0-9]{1,3}/@@@.@@@.@@@.@@@/g' < test_secure  5.25s user 0.17s system 99% cpu 5.439 total
-pv > /dev/null  0.09s user 0.25s system 6% cpu 5.437 total
+ 103MiB 0:00:05 [19.5MiB/s] [            <=>                                                                                        ]
+sed -r 's/([0-9]{1,3}\.){3}[0-9]{1,3}/@@@.@@@.@@@.@@@/g' < test_secure  5.11s user 0.20s system 99% cpu 5.312 total
+pv > /dev/null  0.12s user 0.23s system 6% cpu 5.312 total
 ```
 
 ### teip + awk(gsub)
 
 ```
 $ sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'
-$ time teip -r '([0-9]{1,3}\.){3}[0-9]{1,3}' -- awk '{gsub("([0-9]{1,3}\\.){3}[0-9]{1,3}","@@@.@@@.@@@.@@@",$0);print}' < test_secure | pv > /dev/null
- 103MiB 0:00:04 [23.8MiB/s] [          <=>                                                                                            ]
-teip -r '([0-9]{1,3}\.){3}[0-9]{1,3}' -- awk  < test_secure  2.97s user 0.16s system 72% cpu 4.336 total
-pv > /dev/null  0.02s user 0.09s system 2% cpu 4.336 total
-
+$ time teip -og '([0-9]{1,3}\.){3}[0-9]{1,3}' -- awk '{gsub("([0-9]{1,3}\\.){3}[0-9]{1,3}","@@@.@@@.@@@.@@@",$0);print}' < test_secure | pv > /dev/null
+ 103MiB 0:00:04 [24.4MiB/s] [          <=>                                                                                          ]
+teip -og '([0-9]{1,3}\.){3}[0-9]{1,3}' -- awk  < test_secure  3.11s user 0.21s system 78% cpu 4.248 total
+pv > /dev/null  0.02s user 0.10s system 2% cpu 4.247 total
 $ sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'
-$ time teip -r '([0-9]{1,3}\.){3}[0-9]{1,3}' -- awk '{gsub("([0-9]{1,3}\\.){3}[0-9]{1,3}","@@@.@@@.@@@.@@@",$0);print}' < test_secure | pv > /dev/null
- 103MiB 0:00:04 [22.7MiB/s] [          <=>                                                                                            ]
-teip -r '([0-9]{1,3}\.){3}[0-9]{1,3}' -- awk  < test_secure  3.24s user 0.16s system 74% cpu 4.552 total
-pv > /dev/null  0.02s user 0.07s system 1% cpu 4.551 total
-
+$ time teip -og '([0-9]{1,3}\.){3}[0-9]{1,3}' -- awk '{gsub("([0-9]{1,3}\\.){3}[0-9]{1,3}","@@@.@@@.@@@.@@@",$0);print}' < test_secure | pv > /dev/null
+ 103MiB 0:00:04 [23.6MiB/s] [          <=>                                                                                          ]
+teip -og '([0-9]{1,3}\.){3}[0-9]{1,3}' -- awk  < test_secure  3.25s user 0.20s system 78% cpu 4.383 total
+pv > /dev/null  0.01s user 0.08s system 1% cpu 4.382 total
 $ sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'
-$ time teip -r '([0-9]{1,3}\.){3}[0-9]{1,3}' -- awk '{gsub("([0-9]{1,3}\\.){3}[0-9]{1,3}","@@@.@@@.@@@.@@@",$0);print}' < test_secure | pv > /dev/null
- 103MiB 0:00:04 [24.7MiB/s] [          <=>                                                                                            ]
-teip -r '([0-9]{1,3}\.){3}[0-9]{1,3}' -- awk  < test_secure  3.01s user 0.17s system 76% cpu 4.177 total
-pv > /dev/null  0.01s user 0.07s system 1% cpu 4.176 total
+$ time teip -og '([0-9]{1,3}\.){3}[0-9]{1,3}' -- awk '{gsub("([0-9]{1,3}\\.){3}[0-9]{1,3}","@@@.@@@.@@@.@@@",$0);print}' < test_secure | pv > /dev/null
+ 103MiB 0:00:04 [24.1MiB/s] [          <=>                                                                                          ]
+teip -og '([0-9]{1,3}\.){3}[0-9]{1,3}' -- awk  < test_secure  3.08s user 0.23s system 77% cpu 4.288 total
+pv > /dev/null  0.02s user 0.09s system 2% cpu 4.288 total
 ```
 
 ### teip + sed(s//)
 
 ```
 $ sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'
-$ time teip -r '([0-9]{1,3}\.){3}[0-9]{1,3}' -- sed -r 's/([0-9]{1,3}\.){3}[0-9]{1,3}/@@@.@@@.@@@.@@@/g' < test_secure | pv > /dev/null
- 103MiB 0:00:03 [30.9MiB/s] [        <=>                                                                                              ]
-teip -r '([0-9]{1,3}\.){3}[0-9]{1,3}' -- sed -r  < test_secure  2.83s user 0.18s system 89% cpu 3.349 total
-pv > /dev/null  0.03s user 0.08s system 3% cpu 3.348 total
-
+$ time teip -og '([0-9]{1,3}\.){3}[0-9]{1,3}' -- sed -r 's/([0-9]{1,3}\.){3}[0-9]{1,3}/@@@.@@@.@@@.@@@/g' < test_secure | pv > /dev/null
+ 103MiB 0:00:03 [27.1MiB/s] [        <=>                                                                                            ]
+teip -og '([0-9]{1,3}\.){3}[0-9]{1,3}' -- sed -r  < test_secure  3.26s user 0.22s system 89% cpu 3.871 total
+pv > /dev/null  0.02s user 0.09s system 2% cpu 3.869 total
 $ sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'
-$ time teip -r '([0-9]{1,3}\.){3}[0-9]{1,3}' -- sed -r 's/([0-9]{1,3}\.){3}[0-9]{1,3}/@@@.@@@.@@@.@@@/g' < test_secure | pv > /dev/null
- 103MiB 0:00:03 [29.6MiB/s] [        <=>                                                                                              ]
-teip -r '([0-9]{1,3}\.){3}[0-9]{1,3}' -- sed -r  < test_secure  3.17s user 0.17s system 95% cpu 3.497 total
-pv > /dev/null  0.01s user 0.09s system 2% cpu 3.496 total
-
+$ time teip -og '([0-9]{1,3}\.){3}[0-9]{1,3}' -- sed -r 's/([0-9]{1,3}\.){3}[0-9]{1,3}/@@@.@@@.@@@.@@@/g' < test_secure | pv > /dev/null
+ 103MiB 0:00:03 [26.6MiB/s] [        <=>                                                                                            ]
+teip -og '([0-9]{1,3}\.){3}[0-9]{1,3}' -- sed -r  < test_secure  3.45s user 0.16s system 92% cpu 3.886 total
+pv > /dev/null  0.03s user 0.10s system 3% cpu 3.886 total
 $ sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'
-$ time teip -r '([0-9]{1,3}\.){3}[0-9]{1,3}' -- sed -r 's/([0-9]{1,3}\.){3}[0-9]{1,3}/@@@.@@@.@@@.@@@/g' < test_secure | pv > /dev/null
- 103MiB 0:00:03 [31.6MiB/s] [        <=>                                                                                              ]
-teip -r '([0-9]{1,3}\.){3}[0-9]{1,3}' -- sed -r  < test_secure  2.91s user 0.19s system 94% cpu 3.273 total
-pv > /dev/null  0.02s user 0.08s system 3% cpu 3.273 total
+$ time teip -og '([0-9]{1,3}\.){3}[0-9]{1,3}' -- sed -r 's/([0-9]{1,3}\.){3}[0-9]{1,3}/@@@.@@@.@@@.@@@/g' < test_secure | pv > /dev/null
+ 103MiB 0:00:03 [28.5MiB/s] [        <=>                                                                                            ]
+teip -og '([0-9]{1,3}\.){3}[0-9]{1,3}' -- sed -r  < test_secure  3.31s user 0.17s system 96% cpu 3.628 total
+pv > /dev/null  0.02s user 0.10s system 3% cpu 3.628 total
 ```
 
 ### teip + awk(only print)
 
 ```
 $ sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'
-$ time teip -r '([0-9]{1,3}\.){3}[0-9]{1,3}' -- awk '{print "@@@.@@@.@@@.@@@"}' < test_secure | pv > /dev/null
- 103MiB 0:00:02 [49.4MiB/s] [      <=>                                                                                                ]
-teip -r '([0-9]{1,3}\.){3}[0-9]{1,3}' -- awk '{print "@@@.@@@.@@@.@@@"}' <   2.83s user 0.22s system 145% cpu 2.093 total
-pv > /dev/null  0.02s user 0.10s system 5% cpu 2.093 total
-
+$ time teip -og '([0-9]{1,3}\.){3}[0-9]{1,3}' -- awk '{print "@@@.@@@.@@@.@@@"}' < test_secure | pv > /dev/null
+ 103MiB 0:00:02 [49.4MiB/s] [      <=>                                                                                              ]
+teip -og '([0-9]{1,3}\.){3}[0-9]{1,3}' -- awk '{print "@@@.@@@.@@@.@@@"}' <   2.64s user 0.23s system 136% cpu 2.099 total
+pv > /dev/null  0.03s user 0.07s system 4% cpu 2.099 total
 $ sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'
-$ time teip -r '([0-9]{1,3}\.){3}[0-9]{1,3}' -- awk '{print "@@@.@@@.@@@.@@@"}' < test_secure | pv > /dev/null
- 103MiB 0:00:01 [58.5MiB/s] [    <=>                                                                                                  ]
-teip -r '([0-9]{1,3}\.){3}[0-9]{1,3}' -- awk '{print "@@@.@@@.@@@.@@@"}' <   2.43s user 0.21s system 149% cpu 1.767 total
-pv > /dev/null  0.02s user 0.09s system 6% cpu 1.766 total
-
+$ time teip -og '([0-9]{1,3}\.){3}[0-9]{1,3}' -- awk '{print "@@@.@@@.@@@.@@@"}' < test_secure | pv > /dev/null
+ 103MiB 0:00:02 [44.9MiB/s] [      <=>                                                                                              ]
+teip -og '([0-9]{1,3}\.){3}[0-9]{1,3}' -- awk '{print "@@@.@@@.@@@.@@@"}' <   3.09s user 0.18s system 141% cpu 2.303 total
+pv > /dev/null  0.04s user 0.07s system 4% cpu 2.303 total
 $ sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'
-$ time teip -r '([0-9]{1,3}\.){3}[0-9]{1,3}' -- awk '{print "@@@.@@@.@@@.@@@"}' < test_secure | pv > /dev/null
- 103MiB 0:00:02 [51.2MiB/s] [      <=>                                                                                                ]
-teip -r '([0-9]{1,3}\.){3}[0-9]{1,3}' -- awk '{print "@@@.@@@.@@@.@@@"}' <   2.83s user 0.19s system 149% cpu 2.021 total
-pv > /dev/null  0.03s user 0.07s system 4% cpu 2.021 total
+$ time teip -og '([0-9]{1,3}\.){3}[0-9]{1,3}' -- awk '{print "@@@.@@@.@@@.@@@"}' < test_secure | pv > /dev/null
+ 103MiB 0:00:01 [54.1MiB/s] [    <=>                                                                                                ]
+teip -og '([0-9]{1,3}\.){3}[0-9]{1,3}' -- awk '{print "@@@.@@@.@@@.@@@"}' <   2.59s user 0.26s system 148% cpu 1.916 total
+pv > /dev/null  0.02s user 0.10s system 5% cpu 1.916 total
 ```
 
 ### teip + sed(i text)
 
 ```
 $ sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'
-$ time teip -r '([0-9]{1,3}\.){3}[0-9]{1,3}' -- sed -n 'i@@@.@@@.@@@.@@@' < test_secure | pv > /dev/null
- 103MiB 0:00:01 [58.4MiB/s] [    <=>                                                                                                           ]
-teip -r '([0-9]{1,3}\.){3}[0-9]{1,3}' -- sed -n 'i@@@.@@@.@@@.@@@' <   2.41s user 0.18s system 146% cpu 1.772 total
-pv > /dev/null  0.03s user 0.08s system 5% cpu 1.772 total
-
+$ time teip -og '([0-9]{1,3}\.){3}[0-9]{1,3}' -- sed -n 'i@@@.@@@.@@@.@@@' < test_secure | pv > /dev/null
+ 103MiB 0:00:01 [57.6MiB/s] [    <=>                                                                                                ]
+teip -og '([0-9]{1,3}\.){3}[0-9]{1,3}' -- sed -n 'i@@@.@@@.@@@.@@@' <   2.46s user 0.21s system 148% cpu 1.798 total
+pv > /dev/null  0.02s user 0.09s system 6% cpu 1.797 total
 $ sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'
-$ time teip -r '([0-9]{1,3}\.){3}[0-9]{1,3}' -- sed -n 'i@@@.@@@.@@@.@@@' < test_secure | pv > /dev/null
- 103MiB 0:00:01 [61.6MiB/s] [    <=>                                                                                                           ]
-teip -r '([0-9]{1,3}\.){3}[0-9]{1,3}' -- sed -n 'i@@@.@@@.@@@.@@@' <   2.31s user 0.20s system 149% cpu 1.680 total
-pv > /dev/null  0.03s user 0.07s system 6% cpu 1.679 total
-
+$ time teip -og '([0-9]{1,3}\.){3}[0-9]{1,3}' -- sed -n 'i@@@.@@@.@@@.@@@' < test_secure | pv > /dev/null
+ 103MiB 0:00:01 [56.7MiB/s] [    <=>                                                                                                ]
+teip -og '([0-9]{1,3}\.){3}[0-9]{1,3}' -- sed -n 'i@@@.@@@.@@@.@@@' <   2.52s user 0.19s system 147% cpu 1.831 total
+pv > /dev/null  0.03s user 0.09s system 6% cpu 1.830 total
 $ sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'
-$ time teip -r '([0-9]{1,3}\.){3}[0-9]{1,3}' -- sed -n 'i@@@.@@@.@@@.@@@' < test_secure | pv > /dev/null
- 103MiB 0:00:01 [62.3MiB/s] [    <=>                                                                                                           ]
-teip -r '([0-9]{1,3}\.){3}[0-9]{1,3}' -- sed -n 'i@@@.@@@.@@@.@@@' <   2.37s user 0.14s system 151% cpu 1.662 total
-pv > /dev/null  0.01s user 0.09s system 5% cpu 1.661 total
+$ time teip -og '([0-9]{1,3}\.){3}[0-9]{1,3}' -- sed -n 'i@@@.@@@.@@@.@@@' < test_secure | pv > /dev/null
+ 103MiB 0:00:01 [55.2MiB/s] [    <=>                                                                                                ]
+teip -og '([0-9]{1,3}\.){3}[0-9]{1,3}' -- sed -n 'i@@@.@@@.@@@.@@@' <   2.46s user 0.27s system 145% cpu 1.878 total
+pv > /dev/null  0.04s user 0.08s system 6% cpu 1.878 total
 ```
