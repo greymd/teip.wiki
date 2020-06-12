@@ -139,6 +139,8 @@ f6a06ada3478e650a01731325f262508  by_teip_sed
 f6a06ada3478e650a01731325f262508  by_teip_sed2
 ```
 
+* As of v1.0.0, `-r` option is used for selecting by regular expression. This is corresponding to `-og` option in v1.2.0.
+
 ## Benchmark result
 
 <!--
