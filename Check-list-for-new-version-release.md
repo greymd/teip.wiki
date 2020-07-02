@@ -1,0 +1,2 @@
+- [ ] Update [homebrew-tools](https://github.com/greymd/homebrew-tools)
+- [ ] `cargo publish` to publish the crate to crates.io
