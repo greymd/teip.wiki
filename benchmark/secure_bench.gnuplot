@@ -1,6 +1,6 @@
 # Execute the below command after output
 # gnuplot -c secure_bench.gnuplot
-# cat secure_bench.svg | sed 's/450/200/' | sed '/gnuplot_canvas/{s/>$/ transform="translate(325, -20) scale(0.75) rotate(90)">/}' | sponge secure_bench.svg
+# cat secure_bench.svg | sed 's/450/200/' | sed '/gnuplot_canvas/{s/>$/ transform="translate(325, -20) scale(0.75) rotate(90)">/}' | sed '/rect/s/fill="none"/fill="#fff" transform="translate(310, 0) scale(1.5) rotate(90)"/' | sponge secure_bench.svg
 set title ''
 set ylabel 'Total Runtime(sec)' offset 4,0
 set xlabel ''
