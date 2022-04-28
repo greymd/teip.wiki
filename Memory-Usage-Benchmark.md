@@ -94,12 +94,58 @@ teip -e 'awk "NR % 3 == 0 {print NR}"' -- sed 's/./@/g' < test_secure
 
 ### FYI: Try without `teip`
 
+#### General GNU commands with intuitive approach
 The result is same as test case `mem_usage_real`
 
 ```
 $ grep -n -C 3 admin < test_secure | awk -F '[-:]' '{print $1}' | awk NF | awk '{print NR"s/./@/g"}' | sed -f- test_secure > /dev/null
 ```
-=> Takes more than 10 minutes and GitHub Actions timed out!!
+=> Takes more than 2 hours and GitHub Actions timed out!!
+
+#### General GNU commands with smart approach
+```
+$ cat test_without_teip.sh
+grep -n -C 3 admin < test_secure | awk -F '[-:]' '{print $1}' | awk NF | awk '{ do{ for(s=e=$1; (r=getline)>0 && $1<=e+1; e=$1); print s==e ? s : s","e }while(r>0) }'| awk '{print $0"s/./@/g"}' | sed -f- test_secure > tmp
+```
+
+result
+```
+--------------------------------------------------------------------------------
+Command:            /home/ubuntu/repos/greymd/teip/tests/test_without_teip.sh
+Massif arguments:   --time-unit=ms --peak-inaccuracy=0.5 --pages-as-heap=yes --massif-out-file=test_without_teip.txt
+ms_print arguments: smart_awk.txt
+--------------------------------------------------------------------------------
+
+
+    MB
+14.29^:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::#
+     |:                                                                      #
+     |:                                                                      #
+     |:                                                                      #
+     |@                                                                      #
+     |@                                                                      #
+     |@                                                                      #
+     |@                                                                      #
+     |@                                                                      #
+     |@                                                                      #
+     |@                                                                      #
+     |@                                                                      #
+     |@                                                                      #
+     |@                                                                      #
+     |@                                                                      #
+     |@                                                                      #
+     |@                                                                      #
+     |@                                                                      #
+     |@                                                                      #
+     |@                                                                      #
+   0 +----------------------------------------------------------------------->s
+     0                                                                   469.2
+
+Number of snapshots: 34
+ Detailed snapshots: [9, 11, 21, 26, 31 (peak)]
+```
+
+=> 469 seconds
 
 ### Result with 100 MiB file
 
