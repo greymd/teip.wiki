@@ -14,6 +14,19 @@ As of teip v2.0,
 $ valgrind --tool=massif --time-unit=ms --massif-out-file={{RESULT}} {{COMMAND}} > /dev/null
 ```
 
+* 100 MiB file: test_secure
+```
+$ wget https://github.com/greymd/test_files/raw/v1.0.0/logs/test_secure.gz
+$ gzip -d ./test_secure.gz
+```
+
+* 500 MiB file: test_secure
+Concatinate 100 MiB file 5 times.
+```
+$ mv test_secure test_secure_tmp
+$ cat test_secure_tmp test_secure_tmp test_secure_tmp test_secure_tmp test_secure_tmp > test_secure
+```
+
 * Environment
 
 ```
@@ -78,6 +91,15 @@ Case name: mem_usage_one_third
 ```
 teip -e 'awk "NR % 3 == 0 {print NR}"' -- sed 's/./@/g' < test_secure
 ```
+
+### FYI: Try without `teip`
+
+The result is same as test case `mem_usage_real`
+
+```
+$ grep -n -C 3 admin < test_secure | awk -F '[-:]' '{print $1}' | awk NF | awk '{print NR"s/./@/g"}' | sed -f- test_secure > /dev/null
+```
+=> Takes more than 10 minutes and GitHub Actions timed out!!
 
 ### Result with 100 MiB file
 
