@@ -44,10 +44,17 @@ $ uname -a
 Linux fv-az190-149 5.13.0-1022-azure #26~20.04.1-Ubuntu SMP Thu Apr 7 19:42:45 UTC 2022 x86_64 x86_64 x86_64 GNU/Linux
 $ awk --version
 GNU Awk 5.0.1, API: 2.0 (GNU MPFR 4.0.2, GNU MP 6.2.0)
+︙
 $ grep --version
+grep (GNU grep) 3.4
+︙
+$ sed --version
+sed (GNU sed) 4.7
+︙
+$ cat --version
+cat (GNU coreutils) 8.30
+︙
 ```
-
-
 
 ### Test cases
 
