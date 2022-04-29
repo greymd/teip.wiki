@@ -1,0 +1,384 @@
+desc: --time-unit=ms --peak-inaccuracy=0.5 --pages-as-heap=yes --massif-out-file=test_without_teip.txt
+cmd: /home/ubuntu/repos/greymd/teip/tests/test_without_teip.sh
+time_unit: ms
+#-----------
+snapshot=0
+#-----------
+time=0
+mem_heap_B=1064960
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=1
+#-----------
+time=0
+mem_heap_B=1118208
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=2
+#-----------
+time=0
+mem_heap_B=1159168
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=3
+#-----------
+time=0
+mem_heap_B=1327104
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=4
+#-----------
+time=0
+mem_heap_B=1335296
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=5
+#-----------
+time=0
+mem_heap_B=1339392
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=6
+#-----------
+time=0
+mem_heap_B=1343488
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=7
+#-----------
+time=0
+mem_heap_B=1347584
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=8
+#-----------
+time=0
+mem_heap_B=1355776
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=9
+#-----------
+time=0
+mem_heap_B=1359872
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=detailed
+n1: 1359872 (page allocation syscalls) mmap/mremap/brk, --alloc-fns, etc.
+ n0: 1359872 0xFFFFFFFFFFFFFFFF: ???
+#-----------
+snapshot=10
+#-----------
+time=0
+mem_heap_B=1363968
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=11
+#-----------
+time=0
+mem_heap_B=1363968
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=detailed
+n2: 1363968 (page allocation syscalls) mmap/mremap/brk, --alloc-fns, etc.
+ n0: 1359872 0xFFFFFFFFFFFFFFFF: ???
+ n0: 4096 in 1 place, below massif's threshold (1.00%)
+#-----------
+snapshot=12
+#-----------
+time=0
+mem_heap_B=1359872
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=13
+#-----------
+time=4
+mem_heap_B=1359872
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=14
+#-----------
+time=71
+mem_heap_B=3465216
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=15
+#-----------
+time=76
+mem_heap_B=3473408
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=16
+#-----------
+time=81
+mem_heap_B=3584000
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=17
+#-----------
+time=91
+mem_heap_B=3592192
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=18
+#-----------
+time=91
+mem_heap_B=5861376
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=19
+#-----------
+time=95
+mem_heap_B=5881856
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=20
+#-----------
+time=96
+mem_heap_B=7995392
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=21
+#-----------
+time=98
+mem_heap_B=8003584
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=detailed
+n3: 8003584 (page allocation syscalls) mmap/mremap/brk, --alloc-fns, etc.
+ n3: 6643712 0x401D122: mmap (mmap64.c:59)
+  n1: 6488064 0x4006DD0: _dl_map_object_from_fd (dl-map-segments.h:56)
+   n2: 6488064 0x40091AA: _dl_map_object (dl-load.c:2460)
+    n1: 4382720 0x400E4C0: openaux (dl-deps.c:63)
+     n1: 4382720 0x401BE49: _dl_catch_exception (dl-error-skeleton.c:196)
+      n1: 4382720 0x400E839: _dl_map_object_deps (dl-deps.c:249)
+       n1: 4382720 0x4003EC4: dl_main (rtld.c:1726)
+        n1: 4382720 0x401AF4E: _dl_sysdep_start (dl-sysdep.c:253)
+         n1: 4382720 0x4002126: _dl_start (rtld.c:414)
+          n1: 4382720 0x4001096: ??? (in /lib/x86_64-linux-gnu/ld-2.27.so)
+           n1: 4382720 0x0: ???
+            n1: 4382720 0x1FFF00045D: ???
+             n0: 4382720 0x1FFF000467: ???
+    n1: 2105344 0x4001303: map_doit (rtld.c:591)
+     n1: 2105344 0x401BE49: _dl_catch_exception (dl-error-skeleton.c:196)
+      n1: 2105344 0x401BEBD: _dl_catch_error (dl-error-skeleton.c:215)
+       n1: 2105344 0x4002566: handle_ld_preload (rtld.c:762)
+        n1: 2105344 0x4003E53: dl_main (rtld.c:1618)
+         n1: 2105344 0x401AF4E: _dl_sysdep_start (dl-sysdep.c:253)
+          n1: 2105344 0x4002126: _dl_start (rtld.c:414)
+           n1: 2105344 0x4001096: ??? (in /lib/x86_64-linux-gnu/ld-2.27.so)
+            n1: 2105344 0x0: ???
+             n1: 2105344 0x1FFF00045D: ???
+              n0: 2105344 0x1FFF000467: ???
+  n1: 110592 0x4011693: _dl_sysdep_read_whole_file (dl-misc.c:57)
+   n1: 110592 0x4018516: _dl_load_cache_lookup (dl-cache.c:201)
+    n1: 110592 0x4009531: _dl_map_object (dl-load.c:2326)
+     n1: 110592 0x400E4C0: openaux (dl-deps.c:63)
+      n1: 110592 0x401BE49: _dl_catch_exception (dl-error-skeleton.c:196)
+       n1: 110592 0x400E839: _dl_map_object_deps (dl-deps.c:249)
+        n1: 110592 0x4003EC4: dl_main (rtld.c:1726)
+         n1: 110592 0x401AF4E: _dl_sysdep_start (dl-sysdep.c:253)
+          n1: 110592 0x4002126: _dl_start (rtld.c:414)
+           n1: 110592 0x4001096: ??? (in /lib/x86_64-linux-gnu/ld-2.27.so)
+            n1: 110592 0x0: ???
+             n1: 110592 0x1FFF00045D: ???
+              n0: 110592 0x1FFF000467: ???
+  n0: 45056 in 2 places, all below massif's threshold (1.00%)
+ n0: 1359872 0xFFFFFFFFFFFFFFFF: ???
+ n0: 0 in 1 place, below massif's threshold (1.00%)
+#-----------
+snapshot=22
+#-----------
+time=99
+mem_heap_B=12136448
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=23
+#-----------
+time=320
+mem_heap_B=12161024
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=24
+#-----------
+time=320
+mem_heap_B=12177408
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=25
+#-----------
+time=326
+mem_heap_B=12189696
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=26
+#-----------
+time=338
+mem_heap_B=12189696
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=detailed
+n3: 12189696 (page allocation syscalls) mmap/mremap/brk, --alloc-fns, etc.
+ n2: 10829824 0x401D122: mmap (mmap64.c:59)
+  n1: 10620928 0x4006DD0: _dl_map_object_from_fd (dl-map-segments.h:56)
+   n2: 10620928 0x40091AA: _dl_map_object (dl-load.c:2460)
+    n1: 8515584 0x400E4C0: openaux (dl-deps.c:63)
+     n1: 8515584 0x401BE49: _dl_catch_exception (dl-error-skeleton.c:196)
+      n1: 8515584 0x400E839: _dl_map_object_deps (dl-deps.c:249)
+       n1: 8515584 0x4003EC4: dl_main (rtld.c:1726)
+        n1: 8515584 0x401AF4E: _dl_sysdep_start (dl-sysdep.c:253)
+         n1: 8515584 0x4002126: _dl_start (rtld.c:414)
+          n1: 8515584 0x4001096: ??? (in /lib/x86_64-linux-gnu/ld-2.27.so)
+           n1: 8515584 0x0: ???
+            n1: 8515584 0x1FFF00045D: ???
+             n0: 8515584 0x1FFF000467: ???
+    n1: 2105344 0x4001303: map_doit (rtld.c:591)
+     n1: 2105344 0x401BE49: _dl_catch_exception (dl-error-skeleton.c:196)
+      n1: 2105344 0x401BEBD: _dl_catch_error (dl-error-skeleton.c:215)
+       n1: 2105344 0x4002566: handle_ld_preload (rtld.c:762)
+        n1: 2105344 0x4003E53: dl_main (rtld.c:1618)
+         n1: 2105344 0x401AF4E: _dl_sysdep_start (dl-sysdep.c:253)
+          n1: 2105344 0x4002126: _dl_start (rtld.c:414)
+           n1: 2105344 0x4001096: ??? (in /lib/x86_64-linux-gnu/ld-2.27.so)
+            n1: 2105344 0x0: ???
+             n1: 2105344 0x1FFF00045D: ???
+              n0: 2105344 0x1FFF000467: ???
+  n0: 208896 in 4 places, all below massif's threshold (1.00%)
+ n0: 1359872 0xFFFFFFFFFFFFFFFF: ???
+ n0: 0 in 1 place, below massif's threshold (1.00%)
+#-----------
+snapshot=27
+#-----------
+time=338
+mem_heap_B=12185600
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=28
+#-----------
+time=351
+mem_heap_B=12214272
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=29
+#-----------
+time=354
+mem_heap_B=14950400
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=30
+#-----------
+time=379
+mem_heap_B=14979072
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=31
+#-----------
+time=28448017
+mem_heap_B=14979072
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=peak
+n4: 14979072 (page allocation syscalls) mmap/mremap/brk, --alloc-fns, etc.
+ n2: 10719232 0x401D122: mmap (mmap64.c:59)
+  n1: 10620928 0x4006DD0: _dl_map_object_from_fd (dl-map-segments.h:56)
+   n2: 10620928 0x40091AA: _dl_map_object (dl-load.c:2460)
+    n1: 8515584 0x400E4C0: openaux (dl-deps.c:63)
+     n1: 8515584 0x401BE49: _dl_catch_exception (dl-error-skeleton.c:196)
+      n1: 8515584 0x400E839: _dl_map_object_deps (dl-deps.c:249)
+       n1: 8515584 0x4003EC4: dl_main (rtld.c:1726)
+        n1: 8515584 0x401AF4E: _dl_sysdep_start (dl-sysdep.c:253)
+         n1: 8515584 0x4002126: _dl_start (rtld.c:414)
+          n1: 8515584 0x4001096: ??? (in /lib/x86_64-linux-gnu/ld-2.27.so)
+           n1: 8515584 0x0: ???
+            n1: 8515584 0x1FFF00045D: ???
+             n0: 8515584 0x1FFF000467: ???
+    n1: 2105344 0x4001303: map_doit (rtld.c:591)
+     n1: 2105344 0x401BE49: _dl_catch_exception (dl-error-skeleton.c:196)
+      n1: 2105344 0x401BEBD: _dl_catch_error (dl-error-skeleton.c:215)
+       n1: 2105344 0x4002566: handle_ld_preload (rtld.c:762)
+        n1: 2105344 0x4003E53: dl_main (rtld.c:1618)
+         n1: 2105344 0x401AF4E: _dl_sysdep_start (dl-sysdep.c:253)
+          n1: 2105344 0x4002126: _dl_start (rtld.c:414)
+           n1: 2105344 0x4001096: ??? (in /lib/x86_64-linux-gnu/ld-2.27.so)
+            n1: 2105344 0x0: ???
+             n1: 2105344 0x1FFF00045D: ???
+              n0: 2105344 0x1FFF000467: ???
+  n0: 98304 in 4 places, all below massif's threshold (1.00%)
+ n2: 2764800 0x5177712: mmap (mmap64.c:59)
+  n1: 2736128 0x508AEAA: _nl_load_locale_from_archive (loadarchive.c:227)
+   n1: 2736128 0x5089A92: _nl_find_locale (findlocale.c:153)
+    n1: 2736128 0x508927C: setlocale (setlocale.c:340)
+     n1: 2736128 0x188B30: set_default_locale (in /bin/bash)
+      n0: 2736128 0x137E75: main (in /bin/bash)
+  n0: 28672 in 1 place, below massif's threshold (1.00%)
+ n0: 1359872 0xFFFFFFFFFFFFFFFF: ???
+ n0: 135168 in 2 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=32
+#-----------
+time=28448017
+mem_heap_B=14974976
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=33
+#-----------
+time=28448017
+mem_heap_B=12238848
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
