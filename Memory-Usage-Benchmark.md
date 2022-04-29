@@ -100,7 +100,41 @@ The result is same as test case `mem_usage_real`
 ```
 $ grep -n -C 3 admin < test_secure | awk -F '[-:]' '{print $1}' | awk NF | awk '{print NR"s/./@/g"}' | sed -f- test_secure > /dev/null
 ```
-=> Takes more than 2 hours and GitHub Actions timed out!!
+
+```
+--------------------------------------------------------------------------------
+Command:            /home/ubuntu/repos/greymd/teip/tests/test_without_teip.sh
+Massif arguments:   --time-unit=ms --peak-inaccuracy=0.5 --pages-as-heap=yes --massif-out-file=test_without_teip.txt
+ms_print arguments: test_without_teip.txt
+--------------------------------------------------------------------------------
+
+
+    MB
+14.29^:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::#
+     |:                                                                      #
+     |:                                                                      #
+     |:                                                                      #
+     |@                                                                      #
+     |@                                                                      #
+     |@                                                                      #
+     |@                                                                      #
+     |@                                                                      #
+     |@                                                                      #
+     |@                                                                      #
+     |@                                                                      #
+     |@                                                                      #
+     |@                                                                      #
+     |@                                                                      #
+     |@                                                                      #
+     |@                                                                      #
+     |@                                                                      #
+     |@                                                                      #
+     |@                                                                      #
+   0 +----------------------------------------------------------------------->h
+     0                                                                   7.902
+
+```
+=> 28448 seconds
 
 #### General GNU commands with smart approach
 ```
