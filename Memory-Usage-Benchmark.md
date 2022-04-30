@@ -181,6 +181,88 @@ Number of snapshots: 34
 
 => 469 seconds
 
+#### Python script
+
+script:
+```
+import re
+import sys
+
+N = 3
+def input_or_eof():
+    try:
+        return (False, input())
+    except:
+        return (True, "")
+def rep(s, m):
+    return re.sub('.', m, s);
+q = list()
+ac = 0
+while 1:
+    (eof, line) = input_or_eof()
+    if eof:
+        break
+    if ac > 0:
+        q.append(rep(line, sys.argv[2]))
+        ac -= 1
+    else:
+        q.append(line)
+    if len(q) > (N * 2 + 1):
+        print(q.pop(0))
+    if re.search(sys.argv[1], line):
+        for i in range(min((N+1), len(q))):
+            q[-1 - i] = rep(q[-1 - i], sys.argv[2])
+        ac = 2
+for i in range(len(q)):
+    print(q[i])
+```
+
+executed command:
+```
+$ valgrind --tool=massif --time-unit=ms --trace-children=yes --peak-inaccuracy=0.5 --pages-as-heap=yes --massif-out-file=test_python.txt python3 ~/work/c3.py 'admin' '@' < test_secure > /dev/null
+```
+
+Result:
+```
+--------------------------------------------------------------------------------
+Command:            python3 /home/ubuntu/work/c3.py admin @
+Massif arguments:   --time-unit=ms --peak-inaccuracy=0.5 --pages-as-heap=yes --massif-out-file=test_python.txt
+ms_print arguments: test_python.txt
+--------------------------------------------------------------------------------
+
+
+    MB
+31.02^ ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::#
+     | @                                                                     #
+     |@@                                                                     #
+     |@@                                                                     #
+     |@@                                                                     #
+     |@@                                                                     #
+     |@@                                                                     #
+     |@@                                                                     #
+     |@@                                                                     #
+     |@@                                                                     #
+     |@@                                                                     #
+     |@@                                                                     #
+     |@@                                                                     #
+     |@@                                                                     #
+     |@@                                                                     #
+     |@@                                                                     #
+     |@@                                                                     #
+     |@@                                                                     #
+     |@@                                                                     #
+     |@@                                                                     #
+   0 +----------------------------------------------------------------------->s
+     0                                                                   72.48
+
+Number of snapshots: 77
+ Detailed snapshots: [9, 11, 21, 31, 36, 43, 51, 58, 61, 71, 74 (peak)]
+```
+
+=> 72.48 seconds
+
+## Result of teip
+
 ### Result with 100 MiB file
 
 ```
