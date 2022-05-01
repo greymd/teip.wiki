@@ -10,8 +10,8 @@ As of teip v2.0
 | ---  | --- |
 | grep + sed + awk: The easy way to come up with | 28448 seconds (approx 7.9 hours) |
 | grep + sed + awk: Smarter way than above  | 469 seconds |
-| Python script | 48 seconds |
-| Python script: Use memory aggressively | 41 seconds |
+| Python3 script | 48 seconds |
+| Python3 script: Use memory aggressively | 41 seconds |
 | teip + grep + sed | 32 seconds |
 
 * However, `-e` requires approx 3 times as much memory as the standard input.
@@ -80,6 +80,8 @@ sed (GNU sed) 4.7
 $ cat --version
 cat (GNU coreutils) 8.30
 ︙
+$ python3 --version
+Python 3.6.9
 ```
 
 ### Test cases
