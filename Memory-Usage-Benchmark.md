@@ -12,7 +12,7 @@ As of teip v2.0
 | grep + sed + awk: The easy way to come up with | 28448 seconds (approx 7.9 hours) |
 | grep + sed + awk: Smarter way than above  | 469 seconds |
 | Python script | 48 seconds |
-| teip + grep | 32 seconds |
+| teip + grep + sed | 32 seconds |
 
 * However, `-e` requires approx 3 times as much memory as the standard input.
   - To process 100 MiB file, it requires approx 300 MiB memory
