@@ -2,8 +2,21 @@
 
 ## `-e` option result overview
 
-As of teip v2.0,
-* `-e` requires approx 3 times as much memory as the standard input
+As of teip v2.0
+
+* `teip` was the fastest of the commonly used text processing methods.
+  - Compare to Oneliner on the shell and Python script
+
+| Method | Processing Time |
+| ---  | --- |
+| grep + sed + awk: The easy way to come up with | 28448 seconds (approx 7.9 hours) |
+| grep + sed + awk: Smarter way than above  | 469 seconds |
+| Python script | 48 seconds |
+| teip + grep | 32 seconds |
+
+* However, `-e` requires approx 3 times as much memory as the standard input.
+  - To process 100 MiB file, it requires approx 300 MiB memory
+  - To process 500 MiB file, it requires approx 1.5 GiB memory
 
 ### Prerequisites
 
@@ -184,35 +197,27 @@ Number of snapshots: 34
 #### Python script
 
 script:
-```
+```python
 import re
 import sys
-
 N = 3
-def input_or_eof():
-    try:
-        return (False, input())
-    except:
-        return (True, "")
-def rep(s, m):
-    return re.sub('.', m, s);
+before = sys.argv[1]
+after = sys.argv[2]
 q = list()
 ac = 0
-while 1:
-    (eof, line) = input_or_eof()
-    if eof:
-        break
+for line in sys.stdin:
+    line = line.rstrip()
     if ac > 0:
-        q.append(rep(line, sys.argv[2]))
+        q.append(re.sub('.', after, line))
         ac -= 1
     else:
         q.append(line)
-    if len(q) > (N * 2 + 1):
+    if len(q) > (N + 1):
         print(q.pop(0))
-    if re.search(sys.argv[1], line):
+    if re.search(before, line):
         for i in range(min((N+1), len(q))):
-            q[-1 - i] = rep(q[-1 - i], sys.argv[2])
-        ac = 2
+            q[-1 - i] = re.sub('.', after, q[-1 - i])
+        ac = N
 for i in range(len(q)):
     print(q[i])
 ```
@@ -232,34 +237,32 @@ ms_print arguments: test_python.txt
 
 
     MB
-31.02^ ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::#
-     | @                                                                     #
-     |@@                                                                     #
-     |@@                                                                     #
-     |@@                                                                     #
-     |@@                                                                     #
-     |@@                                                                     #
-     |@@                                                                     #
-     |@@                                                                     #
-     |@@                                                                     #
-     |@@                                                                     #
-     |@@                                                                     #
-     |@@                                                                     #
-     |@@                                                                     #
-     |@@                                                                     #
-     |@@                                                                     #
-     |@@                                                                     #
-     |@@                                                                     #
-     |@@                                                                     #
-     |@@                                                                     #
+31.15^ #
+     | #::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+     |@#                                                                     :
+     |@#                                                                     :
+     |@#                                                                     :
+     |@#                                                                     :
+     |@#                                                                     :
+     |@#                                                                     :
+     |@#                                                                     :
+     |@#                                                                     :
+     |@#                                                                     :
+     |@#                                                                     :
+     |@#                                                                     :
+     |@#                                                                     :
+     |@#                                                                     :
+     |@#                                                                     :
+     |@#                                                                     :
+     |@#                                                                     :
+     |@#                                                                     :
+     |@#                                                                     :
    0 +----------------------------------------------------------------------->s
-     0                                                                   72.48
+     0                                                                   47.81
 
-Number of snapshots: 77
- Detailed snapshots: [9, 11, 21, 31, 36, 43, 51, 58, 61, 71, 74 (peak)]
 ```
 
-=> 72.48 seconds
+=> 47.81 seconds
 
 ## Result of teip
 
