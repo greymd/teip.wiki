@@ -266,7 +266,7 @@ ms_print arguments: test_python.txt
 
 #### Python script (Use memory aggressively)
 
-```
+```python
 import re
 import sys
 N = 3
