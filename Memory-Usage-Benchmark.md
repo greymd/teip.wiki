@@ -4,8 +4,7 @@
 
 As of teip v2.0
 
-* `teip` was the fastest of the commonly used text processing methods.
-  - Compare to Oneliner on the shell and Python script
+* Combination of `teip` and general UNIX commands was the fastest of the commonly used text processing methods.
 
 | Method | Processing Time |
 | ---  | --- |
