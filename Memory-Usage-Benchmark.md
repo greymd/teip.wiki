@@ -11,6 +11,7 @@ As of teip v2.0
 | grep + sed + awk: The easy way to come up with | 28448 seconds (approx 7.9 hours) |
 | grep + sed + awk: Smarter way than above  | 469 seconds |
 | Python script | 48 seconds |
+| Python script: Use memory aggressively | 41 seconds |
 | teip + grep + sed | 32 seconds |
 
 * However, `-e` requires approx 3 times as much memory as the standard input.
@@ -262,6 +263,66 @@ ms_print arguments: test_python.txt
 ```
 
 => 47.81 seconds
+
+#### Python script (Use memory aggressively)
+
+```
+import re
+import sys
+N = 3
+before = sys.argv[1]
+after = sys.argv[2]
+q = list()
+ac = 0
+for line in sys.stdin:
+    line = line.rstrip()
+    if ac > 0:
+        q.append(re.sub('.', after, line))
+        ac -= 1
+    else:
+        q.append(line)
+    if re.search(before, line):
+        for i in range(min((N+1), len(q))):
+            q[-1 - i] = re.sub('.', after, q[-1 - i])
+        ac = N
+for i in range(len(q)):
+    print(q[i])
+```
+
+```
+--------------------------------------------------------------------------------
+Command:            python3 /home/ubuntu/work/c32.py admin @
+Massif arguments:   --time-unit=ms --peak-inaccuracy=0.5 --pages-as-heap=yes --massif-out-file=test_python.txt
+ms_print arguments: test_python.txt
+--------------------------------------------------------------------------------
+
+
+    MB
+196.7^                                                                 ::::::#
+     |                                                                ::     #
+     |                                                           @@@@@::     #
+     |                                                      @@@@@@@@@@::     #
+     |                                                 @@@@@@@@@@@@@@@::     #
+     |                                             @:@@@@@@@@@@@@@@@@@::     #
+     |                                         ::@@@:@@@@@@@@@@@@@@@@@::     #
+     |                                      :::::@@@:@@@@@@@@@@@@@@@@@::     #
+     |                                  @@@::::::@@@:@@@@@@@@@@@@@@@@@::     #
+     |                               :::@ @::::::@@@:@@@@@@@@@@@@@@@@@::     #
+     |                            ::::::@ @::::::@@@:@@@@@@@@@@@@@@@@@::     #
+     |                         :::::::::@ @::::::@@@:@@@@@@@@@@@@@@@@@::     #
+     |                     @@:::::::::::@ @::::::@@@:@@@@@@@@@@@@@@@@@::     #
+     |                 @::@@@: :::::::::@ @::::::@@@:@@@@@@@@@@@@@@@@@::     #
+     |            :::::@::@@@: :::::::::@ @::::::@@@:@@@@@@@@@@@@@@@@@::     #
+     |        @::::::::@::@@@: :::::::::@ @::::::@@@:@@@@@@@@@@@@@@@@@::     #
+     |     ::@@::::::::@::@@@: :::::::::@ @::::::@@@:@@@@@@@@@@@@@@@@@::     #
+     |  :::::@@::::::::@::@@@: :::::::::@ @::::::@@@:@@@@@@@@@@@@@@@@@::     #
+     |:::::::@@::::::::@::@@@: :::::::::@ @::::::@@@:@@@@@@@@@@@@@@@@@::     #
+     |: :::::@@::::::::@::@@@: :::::::::@ @::::::@@@:@@@@@@@@@@@@@@@@@::     #
+   0 +----------------------------------------------------------------------->s
+     0                                                                   40.91
+
+```
+=> 40.91 seconds
 
 ## Result of teip
 
