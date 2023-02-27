@@ -1,5 +1,11 @@
-`teip` divides the standard input into multiple chunks.
-One hole corresponds to one chunk. Therefore, a "chunk" can be said to be an internal representation of a hole on masking tape.
+## What is "Chunk" ?
+
+"Chunk" is a name of a group of standard input.
+`teip` divides standard input into multiple chunks.
+One chunk is outside the hole and one chunk is inside the hole of masking tape.
+Only the chunks in the hole are bypassed.
+
+## How chunking works?
 
 A chunk that does not match the pattern will be displayed on the standard output as it is. On the other hand, the matched chunk is passed to the standard input of a targeted command. After that, the matched chunk is replaced with the result of the targeted command.
 
