@@ -10,7 +10,7 @@ Replace all the characters on 2nd field to "@" in the approx 120 MiB of CSV file
 | awk  | 5.143s|4.946s|4.792s | 4.960s |
 | teip + awk | 5.099s | 4.987s | 6.069s | 5.385s |
 
-Please note that `teip` parses CSV align with [RFC 4180](https://www.rfc-editor.org/rfc/rfc4180).
+**Please note that `teip` parses CSV align with [RFC 4180](https://www.rfc-editor.org/rfc/rfc4180), AWK does not.**
 
 ### Prerequisites
 
