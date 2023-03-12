@@ -1,6 +1,7 @@
 ## Installation
 
-`teip` command will be available on PowerShell
+`teip` command will be available on PowerShell.
+
 Download the the installer distributed from below URL.
 
 https://github.com/greymd/teip/releases
